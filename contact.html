@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تواصل معنا — مِرصد</title>
+<meta name="description" content="تواصل مع فريق مِرصد: إضافة نشاط، بلاغ عن تقييم، أو استفسار عن الدليل.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+<body>
+<a href="#main" style="position:absolute;right:-9999px" class="skip">تخطَّ إلى المحتوى</a>
+<header class="top">
+  <div class="wrap top__in">
+    <a href="index.html" class="brand"><span class="brand__mark">م</span>
+      <span>مِرصد<span class="brand__sub">MIRSAD</span></span></a>
+    <nav class="nav" id="nav"><a href="index.html">الرئيسية</a><a href="places.html">الأنشطة</a><a href="write.html">أضف تقييمًا</a><a href="about.html" class="is-on">كيف يعمل</a></nav>
+    <div class="top__cta">
+      <a href="places.html" class="btn btn--ghost btn--sm">تصفّح الأنشطة</a>
+      <a href="write.html" class="btn btn--primary btn--sm">أضف تقييمك</a>
+      <button class="burger" id="burger" aria-label="القائمة"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="wrap phead">
+  <div class="crumb"><a href="index.html">الرئيسية</a> / تواصل</div>
+  <h1>تواصل معنا</h1>
+  <p class="lead">استفسار عن الدليل، إضافة نشاط، أو بلاغ عن تقييم مخالف. نرد خلال يوم عمل واحد.</p>
+</section>
+<section class="wrap wgrid">
+  <div class="form-card">
+    <div class="ok-msg" id="ok">وصلتنا رسالتك. نرد على البريد خلال يوم عمل واحد.</div>
+    <div class="note">نسخة ديمو: النموذج يتحقق من البيانات ويعرض رسالة نجاح ولا يرسل بريدًا حتى تربطه بخدمة (الطريقة في دليل التركيب).</div>
+    <form id="contactForm" novalidate>
+      <div class="two">
+        <div class="field"><label for="cn">الاسم</label><input id="cn" required placeholder="اسمك"></div>
+        <div class="field"><label for="ce">البريد</label><input id="ce" type="email" required placeholder="name@mail.com"></div>
+      </div>
+      <div class="field"><label for="cs">الموضوع</label>
+        <select id="cs"><option>إضافة نشاط جديد</option><option>بلاغ عن تقييم</option><option>مشكلة في حساب</option><option>استفسار عام</option></select>
+      </div>
+      <div class="field"><label for="cm">الرسالة</label><textarea id="cm" required placeholder="اكتب تفاصيل طلبك…"></textarea></div>
+      <button class="btn btn--primary btn--block" type="submit">أرسل الرسالة</button>
+    </form>
+  </div>
+  <aside class="side">
+    <h4>بيانات التواصل</h4>
+    <dl>
+      <div><dt>البريد</dt><dd>hello@mirsad.eg</dd></div>
+      <div><dt>الهاتف</dt><dd>+20 2 2735 8890</dd></div>
+      <div><dt>العنوان</dt><dd>٢٢ شارع شريف، وسط البلد، القاهرة</dd></div>
+      <div><dt>ساعات العمل</dt><dd>الأحد — الخميس، ١٠ ص — ٦ م</dd></div>
+    </dl>
+    <div class="mapbox" style="margin-top:16px"><span class="pin"></span></div>
+  </aside>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="brand"><span class="brand__mark">م</span><span>مِرصد<span class="brand__sub">MIRSAD</span></span></div>
+        <p style="font-size:13.5px;max-width:34ch">دليل تقييمات عربي للأنشطة المحلية. كل تقييم يمر على مراجعة بشرية قبل النشر، ونرفض التقييمات المدفوعة.</p>
+      </div>
+      <div><h5>تصفّح</h5><a href="places.html">كل الأنشطة</a><a href="places.html">الأعلى تقييمًا</a><a href="index.html">أحدث التقييمات</a></div>
+      <div><h5>للأنشطة</h5><a href="about.html">أضف نشاطك</a><a href="portal/">بوابة صاحب النشاط</a><a href="about.html">سياسة التقييمات</a></div>
+      <div><h5>تواصل</h5><a href="contact.html">+20 2 2735 8890</a><a href="contact.html">hello@mirsad.eg</a><a href="about.html">الأسئلة الشائعة</a></div>
+    </div>
+    <div class="foot__bottom">
+      <span>© ٢٠٢٦ مِرصد — نسخة تجريبية للقالب. الأسماء والتقييمات وهمية.</span>
+      <span>قالب من VIZORA · ترخيص تجاري</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

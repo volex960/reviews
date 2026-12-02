@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أضف تقييمًا — مِرصد</title>
+<meta name="description" content="أضف تقييمك لنشاط في مِرصد: اختر النجوم، اكتب تجربتك، وأرفق تاريخ الزيارة. المراجعة قبل النشر خلال ٣٦ ساعة.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+<body>
+<a href="#main" style="position:absolute;right:-9999px" class="skip">تخطَّ إلى المحتوى</a>
+<header class="top">
+  <div class="wrap top__in">
+    <a href="index.html" class="brand"><span class="brand__mark">م</span>
+      <span>مِرصد<span class="brand__sub">MIRSAD</span></span></a>
+    <nav class="nav" id="nav"><a href="index.html">الرئيسية</a><a href="places.html">الأنشطة</a><a href="write.html" class="is-on">أضف تقييمًا</a><a href="about.html">كيف يعمل</a></nav>
+    <div class="top__cta">
+      <a href="places.html" class="btn btn--ghost btn--sm">تصفّح الأنشطة</a>
+      <a href="write.html" class="btn btn--primary btn--sm">أضف تقييمك</a>
+      <button class="burger" id="burger" aria-label="القائمة"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="wrap phead">
+  <div class="crumb"><a href="index.html">الرئيسية</a> / أضف تقييمًا</div>
+  <h1>أضف تقييمًا</h1>
+  <p class="lead">اكتب تجربتك بصراحة. التقييم يمر على مراجعة بشرية قبل النشر، ويظهر باسمك الأول فقط.</p>
+</section>
+
+<section class="wrap wgrid">
+  <div class="form-card">
+    <div class="ok-msg" id="ok">تم استلام تقييمك. سيظهر بعد المراجعة خلال ٣٦ ساعة، ووصلتك رسالة تأكيد على بريدك.</div>
+    <div class="note">لاحظ: هذه نسخة ديمو من القالب. النموذج يتحقق من البيانات ويعرض رسالة نجاح، لكنه لا يرسل شيئًا ولا يحفظ تقييمًا.</div>
+    <form id="reviewForm" novalidate>
+      <div class="field">
+        <label for="biz">النشاط</label>
+        <select id="biz" required><option>مطعم زيتون</option><option>مقهى بيضاء</option><option>عيادة النخيل للأسنان</option><option>جيم أثلتيك كورنر</option><option>مخبز السنابل</option><option>استوديو عدسة</option><option>صيدلية العشرين</option><option>مطعم بحر وملح</option></select>
+      </div>
+      <div class="field">
+        <label>تقييمك</label>
+        <div class="rate" id="rate" data-value="0">
+          <button type="button" aria-label="نجمة ١"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg></button>
+          <button type="button" aria-label="نجمة ٢"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg></button>
+          <button type="button" aria-label="نجمة ٣"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg></button>
+          <button type="button" aria-label="نجمة ٤"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg></button>
+          <button type="button" aria-label="نجمة ٥"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg></button>
+        </div>
+        <small id="rateHint">اختر من نجمة إلى خمس نجوم.</small>
+      </div>
+      <div class="two">
+        <div class="field"><label for="nm">اسمك</label><input id="nm" required placeholder="الاسم الأول يكفي"><small>يظهر الاسم الأول وحرف العائلة.</small></div>
+        <div class="field"><label for="dt">تاريخ الزيارة</label><input id="dt" type="date" required></div>
+      </div>
+      <div class="field">
+        <label for="ttl">عنوان التقييم</label>
+        <input id="ttl" required maxlength="70" placeholder="مثال: مزة ممتازة وخدمة سريعة">
+        <small>حتى ٧٠ حرفًا.</small>
+      </div>
+      <div class="field">
+        <label for="bd">تجربتك</label>
+        <textarea id="bd" required placeholder="ما أعجبك؟ ما لم يعجبك؟ اكتب تفاصيل تساعد غيرك: الطلب، الخدمة، النظافة، الأسعار…"></textarea>
+        <small>٣٠ حرفًا على الأقل. لا تكتب أرقام هواتف أو بيانات شخصية.</small>
+      </div>
+      <label class="check"><input type="checkbox" id="vf"><span>أؤكد أنني زرت هذا النشاط فعليًا، وأن هذا التقييم تجربتي الشخصية دون مقابل.</span></label>
+      <button class="btn btn--primary btn--block" type="submit">أرسل التقييم للمراجعة</button>
+    </form>
+  </div>
+
+  <aside class="side">
+    <h4>قبل ما ترسل</h4>
+    <div class="hours" style="font-size:13.5px">
+      <div><span>طول التقييم</span><b>٣٠ حرفًا على الأقل</b></div>
+      <div><span>وقت المراجعة</span><b>حتى ٣٦ ساعة</b></div>
+      <div><span>التعديل</span><b>٧ أيام من النشر</b></div>
+      <div><span>الحذف</span><b>في أي وقت</b></div>
+    </div>
+    <h4 style="margin-top:20px">ما نرفضه</h4>
+    <p style="font-size:13.5px;color:var(--muted)">السبّ، التهديد، بيانات شخصية لأحد الموظفين، تقييمات متكررة لنفس الزيارة، وأي تقييم مكتوب مقابل مقابل مادي.</p>
+    <h4 style="margin-top:20px">صاحب نشاط؟</h4>
+    <p style="font-size:13.5px;color:var(--muted)">رد على التقييمات من <a href="portal/" style="color:var(--teal);font-weight:700">بوابة أصحاب الأنشطة</a>، والرد يظهر موسومًا باسم النشاط.</p>
+  </aside>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="brand"><span class="brand__mark">م</span><span>مِرصد<span class="brand__sub">MIRSAD</span></span></div>
+        <p style="font-size:13.5px;max-width:34ch">دليل تقييمات عربي للأنشطة المحلية. كل تقييم يمر على مراجعة بشرية قبل النشر، ونرفض التقييمات المدفوعة.</p>
+      </div>
+      <div><h5>تصفّح</h5><a href="places.html">كل الأنشطة</a><a href="places.html">الأعلى تقييمًا</a><a href="index.html">أحدث التقييمات</a></div>
+      <div><h5>للأنشطة</h5><a href="about.html">أضف نشاطك</a><a href="portal/">بوابة صاحب النشاط</a><a href="about.html">سياسة التقييمات</a></div>
+      <div><h5>تواصل</h5><a href="contact.html">+20 2 2735 8890</a><a href="contact.html">hello@mirsad.eg</a><a href="about.html">الأسئلة الشائعة</a></div>
+    </div>
+    <div class="foot__bottom">
+      <span>© ٢٠٢٦ مِرصد — نسخة تجريبية للقالب. الأسماء والتقييمات وهمية.</span>
+      <span>قالب من VIZORA · ترخيص تجاري</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

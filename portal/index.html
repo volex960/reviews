@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوابة صاحب النشاط — مِرصد</title>
+<meta name="description" content="بوابة صاحب النشاط في مِرصد: متوسط التقييم، توزيع النجوم، اتجاه الأشهر الستة، والرد على التقييمات.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/dash.css">
+</head>
+<body data-need="owner">
+<div class="demo-bar">نسخة تجريبية — البيانات وهمية وتُحفظ في المتصفح فقط. <a href="../index.html">العودة لموقع مِرصد</a></div>
+
+<header class="dhead">
+  <div class="dhead__in">
+    <a href="../index.html" class="dbrand"><span class="m">م</span><span>مِرصد<small>بوابة صاحب النشاط</small></span></a>
+    <div class="tabs">
+      <button data-tab="all" class="is-on">نظرة عامة</button>
+      <button data-tab="reviews">التقييمات <span class="pill">٤</span></button>
+      <button data-tab="replies">الردود</button>
+    </div>
+    <div class="dhead__right">
+      <div class="who"><span class="av" data-initial>ك</span><span><span data-name>كريم عبد الله</span><small data-role>صاحب مطعم زيتون</small></span></div>
+      <a href="#" class="btn btn--ghost btn--sm" id="logout">خروج</a>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page__head">
+    <div>
+      <h1>مطعم زيتون</h1>
+      <p>الزمالك · المطاعم · <span class="state state--ok">نشاط موثّق</span></p>
+    </div>
+    <div style="display:flex;gap:8px">
+      <select class="btn btn--ghost btn--sm" style="padding-inline:12px"><option>آخر ٣٠ يومًا</option><option>آخر ٩٠ يومًا</option><option>هذا العام</option></select>
+      <a href="../place.html" class="btn btn--primary btn--sm">صفحتي العامة</a>
+    </div>
+  </div>
+
+  <section class="kpis">
+    <div class="kpi">
+      <span class="kpi__ic" style="background:#e6f2ef;color:#0a5f52"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg></span>
+      <div><b>٤٫٧</b><span>متوسط التقييم</span> <em>+٠٫١ هذا الشهر</em></div>
+    </div>
+    <div class="kpi">
+      <span class="kpi__ic" style="background:#eef2fb;color:#2f4f8a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg></span>
+      <div><b>٢٨</b><span>تقييمًا هذا الشهر</span> <em>+٦ عن الشهر الماضي</em></div>
+    </div>
+    <div class="kpi">
+      <span class="kpi__ic" style="background:#fdf3e2;color:#b7791f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M3 10l3-5h12l3 5v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg></span>
+      <div><b>٨٦٪</b><span>نسبة الردود</span> <em>٢٤ من ٢٨</em></div>
+    </div>
+    <div class="kpi">
+      <span class="kpi__ic" style="background:#f3ecfb;color:#5b3b7a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+      <div><b>٣</b><span>ترتيبك في المطاعم</span> <em>من ١٢٤ مطعمًا</em></div>
+    </div>
+  </section>
+
+  <div id="toast" class="card" style="padding:12px 16px;margin-bottom:16px;display:none"></div>
+
+  <div class="grid2">
+    <section class="card">
+      <div class="card__head"><h2>أحدث التقييمات</h2><span>آخر ٤ تقييمات</span></div>
+      <div class="card__body card__body--flush">
+        <div class="rv">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="av" style="background:#0e7c6b">م</span>
+            <div><div class="qname">منى عبد الحكيم <span class="state state--ok" style="font-size:10.5px">زيارة موثّقة</span></div><div class="qmeta">قبل ٣ أيام · ٥ نجوم</div></div>
+          </div>
+          <p class="qtext" style="margin-top:8px">«أفضل مزة أكلتها في القاهرة. الخدمة سريعة والتراس مريح جدًا في المسا.»</p>
+          <div class="reply">
+            <textarea placeholder="اكتب ردًا باسم مطعم زيتون…">شكرًا يا منى، نورتينا. بنستناك تاني على التراس.</textarea>
+            <div class="row2"><button class="btn btn--primary btn--sm" data-reply>حفظ الرد</button><span class="saved"></span></div>
+          </div>
+        </div>
+        <div class="rv">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="av" style="background:#3b5b8c">ك</span>
+            <div><div class="qname">كريم فتحي <span class="state state--ok" style="font-size:10.5px">زيارة موثّقة</span></div><div class="qmeta">قبل ٥ أيام · ٤ نجوم</div></div>
+          </div>
+          <p class="qtext" style="margin-top:8px">«الأكل ممتاز، لكن الانتظار يوم الخميس طويل شوية. الحجز المسبق بيوفر وقت.»</p>
+          <div class="reply">
+            <textarea placeholder="اكتب ردًا باسم مطعم زيتون…"></textarea>
+            <div class="row2"><button class="btn btn--primary btn--sm" data-reply>حفظ الرد</button><span class="saved"></span></div>
+          </div>
+        </div>
+        <div class="rv">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="av" style="background:#a04a2a">س</span>
+            <div><div class="qname">سارة الشامي</div><div class="qmeta">قبل أسبوع · ٥ نجوم</div></div>
+          </div>
+          <p class="qtext" style="margin-top:8px">«جيت مع الأهل والجو كان هادي. الفتة والحمص على حقهم، والأسعار معقولة لحجم الطبق.»</p>
+          <div class="reply">
+            <textarea placeholder="اكتب ردًا باسم مطعم زيتون…">سعدنا بزيارتك يا سارة، وبنرحّب بيكي وبالعيلة في أي وقت.</textarea>
+            <div class="row2"><button class="btn btn--primary btn--sm" data-reply>حفظ الرد</button><span class="saved"></span></div>
+          </div>
+        </div>
+        <div class="rv">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="av" style="background:#5b3b7a">أ</span>
+            <div><div class="qname">أحمد الشرقاوي <span class="state state--ok" style="font-size:10.5px">زيارة موثّقة</span></div><div class="qmeta">قبل ٩ أيام · ٤ نجوم</div></div>
+          </div>
+          <p class="qtext" style="margin-top:8px">«المكان نضيف والخدمة محترمة. الموسيقى عالية شوية بعد التاسعة.»</p>
+          <div class="reply">
+            <textarea placeholder="اكتب ردًا باسم مطعم زيتون…"></textarea>
+            <div class="row2"><button class="btn btn--primary btn--sm" data-reply>حفظ الرد</button><span class="saved"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div style="display:grid;gap:18px">
+      <section class="next">
+        <h3>متوسط تقييمك</h3>
+        <div class="big-score"><b>٤٫٧</b><span>من ٥ — ٣٤٢ تقييمًا</span></div>
+        <div class="dist" style="margin-top:6px">
+          <div class="row" style="color:rgba(255,255,255,.72)"><span>٥ نجوم</span><div class="track" style="background:rgba(255,255,255,.16)"><div class="fill" style="width:72%"></div></div><span>٧٢٪</span></div>
+          <div class="row" style="color:rgba(255,255,255,.72)"><span>٤ نجوم</span><div class="track" style="background:rgba(255,255,255,.16)"><div class="fill" style="width:19%"></div></div><span>١٩٪</span></div>
+          <div class="row" style="color:rgba(255,255,255,.72)"><span>٣ نجوم</span><div class="track" style="background:rgba(255,255,255,.16)"><div class="fill" style="width:6%"></div></div><span>٦٪</span></div>
+          <div class="row" style="color:rgba(255,255,255,.72)"><span>نجمتان</span><div class="track" style="background:rgba(255,255,255,.16)"><div class="fill" style="width:2%"></div></div><span>٢٪</span></div>
+          <div class="row" style="color:rgba(255,255,255,.72)"><span>نجمة</span><div class="track" style="background:rgba(255,255,255,.16)"><div class="fill" style="width:1%"></div></div><span>١٪</span></div>
+        </div>
+        <p style="margin-top:12px">التقييم يتحسب بمتوسط مرجّح، والتقييمات الأقدم من سنة وزنها أقل.</p>
+      </section>
+
+      <section class="card">
+        <div class="card__head"><h2>اتجاه التقييم</h2><span>٦ أشهر</span></div>
+        <div class="card__body">
+          <div class="trend">
+            <div><i style="height:52%"></i><small>يوليو</small></div>
+            <div><i style="height:60%"></i><small>أغسطس</small></div>
+            <div><i style="height:48%"></i><small>سبتمبر</small></div>
+            <div><i style="height:70%"></i><small>أكتوبر</small></div>
+            <div><i style="height:78%"></i><small>نوفمبر</small></div>
+            <div><i class="on" style="height:92%"></i><small>ديسمبر</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__head"><h2>مهام سريعة</h2></div>
+        <div class="card__body" style="display:grid;gap:10px">
+          <button class="btn btn--ghost" style="justify-content:space-between">٢ تقييم بدون رد <span>←</span></button>
+          <button class="btn btn--ghost" style="justify-content:space-between">حدّث المواعيد والعنوان <span>←</span></button>
+          <button class="btn btn--ghost" style="justify-content:space-between">اطلب شارة «زيارة موثّقة» <span>←</span></button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="../assets/js/dash.js"></script>
+<script>
+document.addEventListener('click', function (e) {
+  if (e.target.closest('[data-reply]')) {
+    var t = document.getElementById('toast');
+    if (t) { t.style.display = 'block'; t.style.background = '#e6f2ef'; t.style.color = '#0a5f52'; t.style.fontWeight = '700'; t.textContent = 'تم حفظ الرد ونشره تحت التقييم باسم مطعم زيتون.'; }
+  }
+});
+</script>
+</body>
+</html>

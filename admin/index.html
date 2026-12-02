@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة المراجعة — مِرصد</title>
+<meta name="description" content="لوحة إدارة دليل التقييمات: طابور المراجعة، البلاغات، توزيع النجوم، وسجل التقييمات المنشورة.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/dash.css">
+</head>
+<body data-need="admin">
+<div class="demo-bar">نسخة تجريبية — البيانات وهمية وتُحفظ في المتصفح فقط. <a href="../index.html">العودة لموقع مِرصد</a></div>
+
+<header class="dhead">
+  <div class="dhead__in">
+    <a href="../index.html" class="dbrand"><span class="m">م</span><span>مِرصد<small>لوحة الإدارة</small></span></a>
+    <div class="tabs">
+      <button data-tab="all" class="is-on">كل التقييمات</button>
+      <button data-tab="queue">قيد المراجعة <span class="pill" data-pending>٣</span></button>
+      <button data-tab="reports">البلاغات</button>
+      <button data-tab="biz">الأنشطة</button>
+    </div>
+    <div class="dhead__right">
+      <div class="who"><span class="av" data-initial>ن</span><span><span data-name>نور الشاذلي</span><small data-role>مديرة المحتوى</small></span></div>
+      <a href="#" class="btn btn--ghost btn--sm" id="logout">خروج</a>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page__head">
+    <div>
+      <h1>لوحة المراجعة</h1>
+      <p>كل تقييم يمر من هنا قبل النشر. الهدف: مراجعة خلال ٣٦ ساعة.</p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <div class="searchbar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" placeholder="ابحث في التقييمات…" data-search="#published">
+      </div>
+      <button class="btn btn--ghost btn--sm">تصدير CSV</button>
+    </div>
+  </div>
+
+  <section class="kpis">
+    <div class="kpi">
+      <span class="kpi__ic" style="background:#e6f2ef;color:#0a5f52"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg></span>
+      <div><b>٤٫٤</b><span>متوسط التقييم العام</span> <em>+٠٫٢ عن الشهر الماضي</em></div>
+    </div>
+    <div class="kpi">
+      <span class="kpi__ic" style="background:#eef2fb;color:#2f4f8a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg></span>
+      <div><b>١٢</b><span>تقييمات اليوم</span> <em>+٤ عن أمس</em></div>
+    </div>
+    <div class="kpi">
+      <span class="kpi__ic" style="background:#fdf3e2;color:#b7791f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+      <div><b data-pending-num>٣</b><span>قيد المراجعة الآن</span></div>
+    </div>
+    <div class="kpi">
+      <span class="kpi__ic" style="background:#fdeceb;color:#c0453b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
+      <div><b>٢</b><span>بلاغات مفتوحة</span></div>
+    </div>
+  </section>
+
+  <div id="toast" class="card" style="padding:12px 16px;margin-bottom:16px;display:none"></div>
+
+  <div class="grid2">
+    <section class="card" data-panel="queue">
+      <div class="card__head"><h2>قيد المراجعة</h2><span><b data-pending>٣</b> تقييمات تنتظر</span></div>
+      <div class="card__body card__body--flush">
+        <article class="qitem">
+          <div class="qtop">
+            <span class="av" style="background:#0e7c6b">م</span>
+            <div><div class="qname">منى عبد الحكيم</div><div class="qmeta">اليوم، ١٠:٤٢ ص · زيارة موثّقة</div></div>
+            <span class="qstars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg></span>
+          </div>
+          <p class="qtext">«أفضل مزة أكلتها في القاهرة. الخدمة سريعة والتراس مريح جدًا في المسا.»</p>
+          <div class="qacts"><span class="qbiz">مطعم زيتون</span>
+            <button class="btn btn--ok" data-approve>موافقة ونشر</button>
+            <button class="btn btn--no" data-reject>رفض</button>
+            <button class="btn btn--ghost">عرض الكل</button>
+          </div>
+        </article>
+
+        <article class="qitem">
+          <div class="qtop">
+            <span class="av" style="background:#3b5b8c">ك</span>
+            <div><div class="qname">كريم فتحي</div><div class="qmeta">اليوم، ٩:١٥ ص</div></div>
+            <span class="qstars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg></span>
+          </div>
+          <p class="qtext">«الأكل ممتاز، لكن الانتظار يوم الخميس طويل شوية. الحجز المسبق بيوفر وقت.»</p>
+          <div class="qacts"><span class="qbiz">مطعم زيتون</span>
+            <button class="btn btn--ok" data-approve>موافقة ونشر</button>
+            <button class="btn btn--no" data-reject>رفض</button>
+          </div>
+        </article>
+
+        <article class="qitem">
+          <div class="qtop">
+            <span class="av" style="background:#8a5a1c">ي</span>
+            <div><div class="qname">يوسف الديب</div><div class="qmeta">أمس، ١١:٠٥ م · بلاغ من صاحب النشاط</div></div>
+            <span class="qstars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg></span>
+          </div>
+          <p class="qtext">«الطعم حلو لكن الجزء صغير بالنسبة للسعر. المزة أحسن من المشاوي.»</p>
+          <div class="qacts"><span class="qbiz">مطعم زيتون</span>
+            <button class="btn btn--ok" data-approve>موافقة ونشر</button>
+            <button class="btn btn--no" data-reject>رفض</button>
+            <span class="state state--warn">تحت الفحص</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div style="display:grid;gap:18px">
+      <section class="card" data-panel="queue">
+        <div class="card__head"><h2>توزيع النجوم — كل الأنشطة</h2><span>٣٠ يومًا</span></div>
+        <div class="card__body">
+          <div class="dist">
+            <div class="row"><span>٥ نجوم</span><div class="track"><div class="fill" style="width:64%"></div></div><span>٦٤٪</span></div>
+            <div class="row"><span>٤ نجوم</span><div class="track"><div class="fill" style="width:22%"></div></div><span>٢٢٪</span></div>
+            <div class="row"><span>٣ نجوم</span><div class="track"><div class="fill" style="width:8%"></div></div><span>٨٪</span></div>
+            <div class="row"><span>نجمتان</span><div class="track"><div class="fill" style="width:4%"></div></div><span>٤٪</span></div>
+            <div class="row"><span>نجمة</span><div class="track"><div class="fill" style="width:2%"></div></div><span>٢٪</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" data-panel="queue">
+        <div class="card__head"><h2>أكثر الأنشطة تقييمًا</h2><span>هذا الأسبوع</span></div>
+        <div class="card__body" style="display:grid;gap:12px">
+          <div style="display:flex;align-items:center;gap:10px"><span class="av" style="background:#a04a2a">س</span><div style="flex:1"><div class="qname">مخبز السنابل</div><div class="qmeta">٤٫٩ · ٥١٢ تقييمًا</div></div><b style="color:var(--teal)">+٣٨</b></div>
+          <div style="display:flex;align-items:center;gap:10px"><span class="av" style="background:#0e7c6b">ز</span><div style="flex:1"><div class="qname">مطعم زيتون</div><div class="qmeta">٤٫٧ · ٣٤٢ تقييمًا</div></div><b style="color:var(--teal)">+٢٧</b></div>
+          <div style="display:flex;align-items:center;gap:10px"><span class="av" style="background:#8a5a1c">أ</span><div style="flex:1"><div class="qname">جيم أثلتيك كورنر</div><div class="qmeta">٤٫٢ · ٤٠١ تقييم</div></div><b style="color:var(--teal)">+١٩</b></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:18px" data-panel="reports">
+    <div class="card__head"><h2>بلاغات مفتوحة</h2><span>يُبت فيها خلال ٤٨ ساعة</span></div>
+    <table class="tbl">
+      <thead><tr><th>النشاط</th><th>السبب</th><th>المُبلِّغ</th><th>الحالة</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>مطعم بحر وملح</td><td>بيانات شخصية لموظف</td><td>صاحب النشاط</td><td><span class="state state--bad">عاجل</span></td><td><button class="btn btn--ghost btn--sm">فتح</button></td></tr>
+        <tr><td>جيم أثلتيك كورنر</td><td>تقييم من منافس</td><td>مراجع تلقائي</td><td><span class="state state--warn">قيد الفحص</span></td><td><button class="btn btn--ghost btn--sm">فتح</button></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card" style="margin-top:18px" data-panel="biz">
+    <div class="card__head"><h2>الأنشطة المدرجة</h2><span>٨ من ٢٬٤١٨</span></div>
+    <table class="tbl">
+      <thead><tr><th>النشاط</th><th>النوع</th><th>المنطقة</th><th>التقييم</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td>مطعم زيتون</td><td>المطاعم</td><td>الزمالك</td><td>٤٫٧ (٣٤٢)</td><td><span class="state state--ok">موثّق</span></td></tr>
+        <tr><td>مقهى بيضاء</td><td>المقاهي</td><td>المعادي</td><td>٤٫٥ (٢١٨)</td><td><span class="state state--ok">موثّق</span></td></tr>
+        <tr><td>عيادة النخيل للأسنان</td><td>الصحة</td><td>مدينة نصر</td><td>٤٫٨ (١٧٦)</td><td><span class="state state--ok">موثّق</span></td></tr>
+        <tr><td>جيم أثلتيك كورنر</td><td>الرياضة</td><td>التجمع الخامس</td><td>٤٫٢ (٤٠١)</td><td><span class="state state--warn">بانتظار التحقق</span></td></tr>
+        <tr><td>مخبز السنابل</td><td>المخابز</td><td>المهندسين</td><td>٤٫٩ (٥١٢)</td><td><span class="state state--ok">موثّق</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card" id="published" style="margin-top:18px" data-panel="all">
+    <div class="card__head"><h2>آخر التقييمات المنشورة</h2><span>الأحدث أولًا</span></div>
+    <table class="tbl">
+      <thead><tr><th>الكاتب</th><th>النشاط</th><th>النجوم</th><th>التاريخ</th><th>الحالة</th></tr></thead>
+      <tbody>
+        <tr><td>سارة الشامي</td><td>مطعم زيتون</td><td>٥</td><td>قبل أسبوع</td><td><span class="state state--ok">منشور</span></td></tr>
+        <tr><td>أحمد الشرقاوي</td><td>مطعم زيتون</td><td>٤</td><td>قبل ٩ أيام</td><td><span class="state state--ok">منشور</span></td></tr>
+        <tr><td>نورهان مصطفى</td><td>مخبز السنابل</td><td>٥</td><td>قبل ١٢ يومًا</td><td><span class="state state--ok">منشور</span></td></tr>
+        <tr><td>يوسف الديب</td><td>مقهى بيضاء</td><td>٣</td><td>قبل ١٤ يومًا</td><td><span class="state state--ok">منشور</span></td></tr>
+        <tr><td>هالة رمزي</td><td>عيادة النخيل للأسنان</td><td>٥</td><td>قبل ١٦ يومًا</td><td><span class="state state--ok">منشور</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<script src="../assets/js/dash.js"></script>
+<script>
+/* إظهار/إخفاء شريط التنبيه */
+document.addEventListener('click', function (e) {
+  if (e.target.closest('[data-approve],[data-reject]')) {
+    var t = document.getElementById('toast');
+    if (t) { t.style.display = 'block'; t.style.background = '#e6f2ef'; t.style.color = '#0a5f52'; t.style.fontWeight = '700'; }
+  }
+});
+</script>
+</body>
+</html>
